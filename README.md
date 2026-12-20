@@ -8,7 +8,7 @@
 [![Ruff](https://img.shields.io/badge/linting-Ruff-blue)](https://docs.astral.sh/ruff/)
   <br/>
 [![42 BKK](https://img.shields.io/badge/42-BKK-36BBBC)](https://www.42bangkok.com/)
-![Demonic Tech](https://img.shields.io/badge/Demonic%20Sect-Forbidden%20Tech-crimson)
+![Demonic Tech](https://img.shields.io/badge/Demonic%20Sect-Open%20Tech-crimson)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
   <p>
@@ -17,7 +17,11 @@
     </strong>
   </p>
   <p>
-    Pyminette: One command. Three tools. 42-style Python checks.
+    Pyminette: A little linting, tons of unecessary-yet-necessary features, and
+    whole lot of collaboration.
+  </p>
+  <p>
+    By randoms, for randoms.
   </p>
 </div>
 
@@ -27,21 +31,10 @@
 
 It provides a consistent way to check code style, type annotations and class member access without having to configure and invoke each tool individually.
 
-## Features
-
-- **Flake8:** Enforces code style and formatting conventions.
-- **Mypy:** Checks type annotations and Python 3.10 compatibility.
-- **Ruff:** Detects access to private class members.
-- **Docstrings:** Optional checks for public classes, methods and functions.
-- **Pretty output:** Switch between concise and detailed diagnostic output.
-- **Custom rules:** Extend the default configuration with additional arguments for each tool.
-- **Global configuration:** Define personal rules that apply across projects.
-- **Local configuration:** Override or extend rules for individual projects.
-- **Virtual environments:** Automatically detects the active virtual environment for Mypy's dependency resolution.
-- **Pre-commit:** Automatically runs checks before Git commits.
 
 ## Table of Contents
-
+- [Features](#features)
+- [A Collaborative Project First](#a-collaborative-project-first)
 - [Requirements](#requirements)
 - [Installation](#installation)
     - [With pipx (recommended)](#with-pipx-recommended)
@@ -64,6 +57,46 @@ It provides a consistent way to check code style, type annotations and class mem
 - [Uninstall](#uninstall)
 - [Contributing](#contributing)
 - [License](#license)
+
+
+## Features
+
+- **Flake8:** Enforces code style and formatting conventions.
+- **Mypy:** Checks type annotations against Python 3.10.
+- **Ruff:** Detects access to private class members, enforces naming convention,
+    and optionally checks for docstring.
+- **Pretty output:** Switch between concise and detailed diagnostic output.
+- **Verbose output:** Show what files were checked and whether it succeeded.
+- **Docstrings:** Optional checks for public classes, methods and functions.
+- **Custom rules:** Extend the default configuration with additional arguments for each tool.
+- **Global configuration:** Define personal rules that apply across projects.
+- **Local configuration:** Override or extend rules for individual projects.
+- **Virtual environments:** Automatically detects the active virtual environment for Mypy's dependency resolution.
+- **Pre-commit:** Automatically runs checks before Git commits.
+
+## A Collaborative Project first
+
+Pyminette's goal isn't to just be linting tool for 42. It's meant to be shared
+as a project to learn, experiment and contribute to a real open source project.
+
+Originally, it's meant to be used at 42BKK and 42 in general for the new
+Python curriculum. However, whether you're a 42 student, an experienced
+developer, or someone looking for something to contribute to for the first
+time, this is a project for you!
+
+You don't need to know everything about the codebase or to come up with an
+insane new feature. Fixing a typo, adding a test, improving documentation or
+picking up a small issue are all valuable contributions.
+
+The goal is quite simple: **build something useful together while learning how
+to collaborate.**
+
+Do have a look at [CONTRIBUTING.md](CONTRIBUTING.md) to get started, or browse
+[open issues](https://github.com/YoannNouveau/pyminette/issues) to find
+something to work on.
+
+Happy coding, and enjoy beautiful Python code with **Pyminette**!
+
 
 ## Requirements
 
@@ -113,6 +146,20 @@ This installs pyminette from the local source directory.
 
 Make sure `~/.local/bin` is included in your `PATH`.
 
+On `zsh`:
+
+```sh
+echo 'path+=("$HOME/.local/bin")' >> ~/.zshrc
+source ~/.zshrc
+```
+
+On `bash`:
+
+```sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
 ## Usage
 
 Run pyminette without arguments to check the current directory:
@@ -129,7 +176,35 @@ pyminette src/                 # Check a directory
 pyminette file_a.py ex*/*.py   # Check specific files
 ```
 
-pyminette runs Flake8, Mypy and Ruff with its bundled rules. If there are no Python files to check (after exclusions such as hidden directories and `__pycache__`), it says so and exits successfully without running any tool.
+Full usage (`pyminette --help`)
+
+```
+usage: pyminette [-h] [-pc | -upc | -c | -gi | -ugi | -e | -el] [-d] [-p] [-v] [-V] [TARGET ...]
+
+Run Python 42-style checks on TARGET (default: current directory).
+
+positional arguments:
+  TARGET                files or directories to check
+
+options:
+  -h, --help            show this help message and exit
+  -pc, --pre-commit     install the pre-commit hook in this Git repo
+  -upc, --uninstall-pre-commit
+                        remove the pre-commit hook from this Git repo
+  -c, --clean           remove this project's .pyminette_cache directory
+  -gi, --gitignore      add .pyminette_cache to this Git repo's .gitignore
+  -ugi, --uninstall-gitignore
+                        remove .pyminette_cache from this Git repo's .gitignore
+  -e, --edit-config     edit your global custom rules
+  -el, --edit-local-config
+                        edit this project's custom rules
+  -d, --docstring       only check for docstrings in classes and functions
+  -p, --pretty          show the offending source code with each error
+  -v, --verbose         list every checked file with its result for each check
+  -V, --version         show program's version number and exit
+```
+
+Pyminette runs Flake8, Mypy and Ruff with its bundled rules. If there are no Python files to check (after exclusions such as hidden directories and `__pycache__`), it says so and exits successfully without running any tool.
 
 **Exit codes:**
 
@@ -138,6 +213,10 @@ pyminette runs Flake8, Mypy and Ruff with its bundled rules. If there are no Pyt
 - `2`: a custom configuration file is invalid.
 
 Colors are automatically enabled when output is sent to a terminal and disabled when output is piped or when the `NO_COLOR` environment variable is set.
+
+With `-d` or `--docstring`:
+- `0`: docstring check passed, or there was nothing to check.
+- `1`: at least one check failed
 
 ### Pretty output
 
@@ -294,6 +373,7 @@ Safety measures:
 
 - `-pc` refuses to overwrite an existing pre-commit hook that wasn't created by pyminette.
 - `-upc` only removes the hook if it was created by pyminette.
+
 ## Configuration
 
 pyminette ships with its default configuration files alongside the package.
@@ -440,10 +520,12 @@ References:
 
 ### Ruff
 
-Ruff is used for two purposes:
+Ruff is used for three purposes:
 
 1. Detecting access to private class members.
-2. Optionally checking docstrings.
+2. Naming conventions: PascalCase for classes and snake_case for everything
+   else.
+3. Optionally checking docstrings.
 
 **SLF001 — Private member access**
 
@@ -456,6 +538,17 @@ Accessing these members from outside their class can create unintended dependenc
 This check helps encourage encapsulation and the use of public interfaces.
 
 This rule is mandatory in the default configuration.
+
+
+**Naming conventions (mandatory)**
+
+| Rule | Description |
+|---|---|
+| `N801` | Class names must use CapWords (PascalCase). |
+| `N802` | Function and method names must use lowercase with words separated by underscores (snake_case). |
+| `N806` | Variable names inside functions must use lowercase with words separated by underscores (snake_case). |
+| `N816` | Global variable names must use lowercase with words separated by underscores (snake_case). |
+
 
 **Docstring checks (optional)**
 
@@ -484,10 +577,10 @@ If installed through pipx:
 pipx uninstall pyminette
 ```
 
-If installed from source:
+If installed from source (cloned repo):
 
 ```sh
-./uninstall.sh
+pipx uninstall .
 ```
 
 Pre-commit hooks are installed separately in each Git repository. Remove them with `pyminette -upc` before uninstalling pyminette.
