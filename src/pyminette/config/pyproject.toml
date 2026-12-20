@@ -28,7 +28,7 @@ output-format = "grouped"
 extend-exclude = [".*", "__pycache__"]
 
 [tool.ruff.lint]
-select = ["SLF"]
+select = ["SLF", "N801", "N802", "N806", "N816"]
 
 [tool.ruff.lint.per-file-ignores]
 # Allow unit tests to inspect or mock protected attributes
